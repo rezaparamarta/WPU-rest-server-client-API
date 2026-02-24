@@ -12,7 +12,13 @@ class Mahasiswa extends ResourceController
 
     public function index()
     {
-        return $this->respond($this->model->findAll());
+        $data = $this->model->findAll();
+
+        return $this->respond([
+            'status' => 200,
+            'error'  => false,
+            'data'   => $data
+        ]);
     }
 
     public function show($id = null)
@@ -23,17 +29,44 @@ class Mahasiswa extends ResourceController
             return $this->failNotFound('Data mahasiswa tidak ditemukan');
         }
 
-        return $this->respond($data);
+        return $this->respond([
+            'status' => 200,
+            'error'  => false,
+            'data'   => $data
+        ]);
     }
 
     public function create()
     {
-        $data = $this->request->getJSON(true);
+        $input = $this->request->getJSON(true);
 
-        $this->model->insert($data);
+        if (!$this->model->insert($input)) {
+            return $this->fail($this->model->errors());
+        }
 
         return $this->respondCreated([
+            'status'  => 201,
+            'error'   => false,
             'message' => 'Data mahasiswa berhasil ditambahkan'
+        ]);
+    }
+
+    public function update($id = null)
+    {
+        $data = $this->model->find($id);
+
+        if (!$data) {
+            return $this->failNotFound('Data mahasiswa tidak ditemukan');
+        }
+
+        $input = $this->request->getJSON(true);
+
+        $this->model->update($id, $input);
+
+        return $this->respond([
+            'status'  => 200,
+            'error'   => false,
+            'message' => 'Data mahasiswa berhasil diupdate'
         ]);
     }
 
@@ -48,22 +81,9 @@ class Mahasiswa extends ResourceController
         $this->model->delete($id);
 
         return $this->respondDeleted([
+            'status'  => 200,
+            'error'   => false,
             'message' => 'Data mahasiswa berhasil dihapus'
-        ]);
-    }
-
-    public function update($id = null)
-    {
-        $data = $this->model->find($id);
-
-        if (!$data) {
-            return $this->failNotFound('Data mahasiswa tidak ditemukan');
-        }
-
-        $input = $this->request->getJSON(true);
-        $this->model->update($id, $input);
-        return $this->respond([
-            'message' => 'Data mahasiswa berhasil diupdate'
         ]);
     }
 }

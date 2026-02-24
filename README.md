@@ -1,3 +1,20 @@
+# REST API Mahasiswa - CodeIgniter 4
+
+## Features
+- RESTful API
+- CRUD Mahasiswa
+- JSON Response Standardized
+- Validation
+- MySQL Integration
+
+## Endpoint
+
+GET    /mahasiswa
+GET    /mahasiswa/{id}
+POST   /mahasiswa
+PUT    /mahasiswa/{id}
+DELETE /mahasiswa/{id}
+
 # CodeIgniter 4 Application Starter
 
 ## What is CodeIgniter?
